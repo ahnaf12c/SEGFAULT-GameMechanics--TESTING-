@@ -1,13 +1,14 @@
 import sys
 import os
+import subprocess as sp
 import time
-import sys, tty, termios
 
 def get_char():
     if sys.platform == "win32":
         import msvcrt
         return msvcrt.getch().decode("utf-8", errors="ignore").lower()
     else:
+        import tty, termios
         fd = sys.stdin.fileno()
         old_settings = termios.tcgetattr(fd)
         try:
@@ -18,7 +19,7 @@ def get_char():
         return ch
 
 def clearScreen():
-    os.system('cls' if os.name == 'nt' else 'clear')
+    sp.run('cls' if os.name == 'nt' else 'clear', shell=True)
 
 def deleteLastLines(n=1):
     """Clears a specified number of lines above the cursor."""
