@@ -3,20 +3,10 @@ __pycache__/
 .DS_Store
 .vscode/
 .idea/
-src/build/
-src/dist/
 src/*.spec
 src/*.html
 src/*.tex
 
-**/build/
-**/dist/
-**/*.spec
-**/*.html
-**/*.tex
-
-**/build/
-**/dist/
 **/*.spec
 **/*.html
 **/*.tex
