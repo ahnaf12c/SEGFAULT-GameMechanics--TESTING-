@@ -83,7 +83,7 @@ ITEMS = {
 
         'specialNote': {
             'name': 'Special Note for Stranger',
-            'ID': '0001',
+            'ID': '0002',
             'description': 'Hello There Stranger! How Are you?',
             'keyItem': False
             }
