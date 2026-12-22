@@ -1,9 +1,4 @@
-import os
-import sys
 import time
-import assets
-import rooms
-import objects
 import GameEngine
 import world
 import player
@@ -16,6 +11,8 @@ plr = player.Player()
 startLocation = '00'
 plr.location =  startLocation
 inv = plr.inventory
+#plr.roomCoords = [5,5]
+world.WORLD[plr.location].plr = plr.roomCoords
 
 while True:
     GameEngine.showCursor() 
@@ -36,7 +33,6 @@ while True:
         elif cmd == 'l':
             plr.inspect()
  
-
         elif cmd in player.MOVECMD:
             plr.move(player.MOVECMD[cmd])
             time.sleep(0.15) 
