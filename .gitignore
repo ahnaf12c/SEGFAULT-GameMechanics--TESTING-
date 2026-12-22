@@ -6,7 +6,12 @@ __pycache__/
 src/*.spec
 src/*.html
 src/*.tex
-
+src/*.toc
 **/*.spec
 **/*.html
 **/*.tex
+**/*.toc
+**/*.pyz
+**/*.txt
+**/*.zip
+**/*.pkg
