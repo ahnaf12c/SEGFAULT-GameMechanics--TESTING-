@@ -26,7 +26,7 @@ class Player:
 
         if d in MOVEDIR:
             self.roomCoords[MOVEDIR[d][0][0]] += MOVEDIR[d][0][1]
-            if world.WORLD[self.location].matrix[self.roomCoords[0]][self.roomCoords[1]] == 1:
+            if world.WORLD[self.location].matrix[self.roomCoords[0]][self.roomCoords[1]] in (1, 4, 5, 6):
                 self.roomCoords[MOVEDIR[d][0][0]] -= MOVEDIR[d][0][1]
 
         if d in world.WORLD[self.location].doorCoords and self.roomCoords in world.WORLD[self.location].doorCoords[d]:   
