@@ -1,5 +1,3 @@
-import os
-import sys
 import time
 import GameEngine
 import assets
@@ -18,12 +16,26 @@ class Room:
         self.state = {}
         self.is_Locked = {}
         self.commands = []
+        self.doorCoords = {}
+        self.plr = []
+
+    def coordsCell(self, cell):
+        for r, row in enumerate(self.matrix):
+            if cell in row:
+                c = row.index(cell)
+                return [r, c]
+                #break  # Stop after finding the first match
+
+
     def render(self):
         GameEngine.clearScreen()
         print(self.name)
-        for row in self.matrix:
-            for cell in row:
-                print(tiles[cell], end = '')
+        for r, row in enumerate(self.matrix):
+            for c, cell in enumerate(row):
+                if [r, c] == self.plr:
+                    print(tiles["player"], end  = '')
+                else:
+                    print(tiles[cell], end = '')
             print()
         
 if __name__ == '__main__':
@@ -46,6 +58,7 @@ if __name__ == '__main__':
             "N": False,
             "S": True,
             "terminal": False}
+    test.plr = [5,5]
     test.commands = list(test.interactables.keys()) + list(test.exits.keys()) + ['inspect']
 
     GameEngine.clearScreen()

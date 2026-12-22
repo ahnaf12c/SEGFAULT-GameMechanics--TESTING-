@@ -1,7 +1,6 @@
 import sys
 import os
 import subprocess as sp
-import time
 
 def get_char():
     if sys.platform == "win32":

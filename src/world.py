@@ -1,4 +1,3 @@
-import GameEngine
 import rooms
 import assets
 import objects
@@ -23,6 +22,11 @@ entryHub.is_Locked = {
         }
 entryHub.keyItems = {
         'redKeycard': 'N'}
+entryHub.doorCoords = {
+        'N': [[0,5],[0,6],[0,7],[0,8]],
+        'S': [[9,5],[9,6],[9,7],[9,8]],
+        'W': [[3,0],[4,0],[5,0],[6,0]],
+        'E': [[3,13],[4,13],[5,13],[6,13]]}
 
 #StorageCloset
 storageCloset = rooms.Room("01", "Storage Closet")
@@ -37,6 +41,9 @@ storageCloset.interactables = {
 storageCloset.is_Locked = {
         'E': False}
 
+storageCloset.doorCoords = {
+        'E': [[3,13],[4,13],[5,13],[6,13]]}
+
 #ResearchLab
 researchLab = rooms.Room("02", "Research Lab")
 researchLab.matrix = matrices[researchLab.ID]
@@ -44,6 +51,8 @@ researchLab.exits = {
         'W': '00'}
 researchLab.is_Locked = {
         'W': False}
+researchLab.doorCoords = {
+        'W': [[3,0],[4,0],[5,0],[6,0]]}
 
 #SecurityRoom
 securityRoom = rooms.Room("03", "Security Room")
@@ -52,6 +61,8 @@ securityRoom.exits = {
         'S': '00'}
 securityRoom.is_Locked = {
         'S': False}
+securityRoom.doorCoords = {
+        'S': [[9,5],[9,6],[9,7],[9,8]]}
 
 #CourtYard
 courtyard = rooms.Room("04", "Courtyard")
@@ -60,6 +71,8 @@ courtyard.exits = {
         'N': '00'}
 courtyard.is_Locked = {
         'N': False}
+courtyard.doorCoords = {
+        'N': [[0,5],[0,6],[0,7],[0,8]]}
 
 WORLD = {
     entryHub.ID: entryHub,
