@@ -8,3 +8,15 @@ src/dist/
 src/*.spec
 src/*.html
 src/*.tex
+
+**/build/
+**/dist/
+**/*.spec
+**/*.html
+**/*.tex
+
+**/build/
+**/dist/
+**/*.spec
+**/*.html
+**/*.tex
