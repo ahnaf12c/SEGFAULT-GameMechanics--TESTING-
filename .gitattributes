@@ -1,2 +1,4 @@
 *.html linguist-generated=true
 *.tex linguist-generated=true
+*.toc linguist-generated=true
+*.pkg linguist-generated=true
