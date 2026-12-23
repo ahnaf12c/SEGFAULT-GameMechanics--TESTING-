@@ -3,3 +3,5 @@
 *.toc linguist-generated=true
 *.pkg linguist-generated=true
 *.pyc linguist-generated=true
+* linguist-detectable=false
+*.py linguist-detectable=true
