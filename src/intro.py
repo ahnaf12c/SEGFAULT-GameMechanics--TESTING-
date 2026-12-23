@@ -52,7 +52,7 @@ def titlePage():
 def titlePageInput(): 
     while True:
         titlePage() 
-        i = GameEngine.get_char()
+        i = GameEngine.getChar()
         match i:
             case '1':
                 GameEngine.clearScreen()
@@ -61,14 +61,14 @@ def titlePageInput():
                 GameEngine.clearScreen()
                 print(assets.HELP_TEXT)
                 print("Press any key...")
-                q = GameEngine.get_char()
+                q = GameEngine.getChar()
                 continue
             case '3':
                 pass
             case '4':
                 GameEngine.clearScreen()
                 print("\033[1mDo you want to exit the game? [y/n]\033[0m")
-                q = GameEngine.get_char()
+                q = GameEngine.getChar()
                 match q:
                     case 'y':
                         print("Exiting Game...")

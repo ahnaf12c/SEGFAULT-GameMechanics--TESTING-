@@ -22,7 +22,7 @@ while True:
     GameEngine.hideCursor() 
  
     while True:
-        cmd = GameEngine.get_char()
+        cmd = GameEngine.getChar()
     
         if cmd == 'q':
             break

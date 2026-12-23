@@ -54,7 +54,7 @@ class Player:
         for i in range(0, len(self.inventory)):
             print(f"\033[1m[{i+1}]: {self.inventory[i]}\033[0m" if len(self.inventory) != 0 else "")
 
-        q = GameEngine.get_char()
+        q = GameEngine.getChar()
         if q == 'i':
             GameEngine.clearScreen()
             self.move()
@@ -69,7 +69,7 @@ class Player:
         for i in range(0, len(r.interactables)):
             print(f"\033[1m[{i+1}]: {list(r.interactables.keys())[i]}\033[0m" if len(r.interactables) != 0 else "")
 
-        q = GameEngine.get_char()
+        q = GameEngine.getChar()
         if q == 'l':
             GameEngine.clearScreen()
             self.move()
@@ -84,7 +84,7 @@ if __name__ == '__main__':
     GameEngine.hideCursor() 
 
     while True: 
-        cmd = GameEngine.get_char()
+        cmd = GameEngine.getChar()
 
         if cmd == 'q':
             GameEngine.showCursor()

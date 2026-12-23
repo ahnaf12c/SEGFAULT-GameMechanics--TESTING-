@@ -84,7 +84,7 @@ WORLD = {
 
 
 """OBJECTS AND INTERACTABLES IN THE MAP"""
-
+"""
 #StorageUnits
 
 unit1 = objects.StorageUnit('ST0101', 'Unit1')
@@ -104,3 +104,4 @@ ehN = objects.Door('N', 'Entry Hub North Door')
 ehN.room = '00'
 ehN.locked = True
 ehN.coordsInRoom = [[0,5], [0,6], [0,7], [0,8]]
+"""

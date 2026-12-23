@@ -73,22 +73,6 @@ ROOM_MATRICES ={
 
 }
 
-ITEMS = {
-        'redKeycard': {
-            'name': 'Red Keycard',
-            'ID': '0001',
-            'description': 'It seems to open something.',
-            'keyItem': True
-            },
-
-        'specialNote': {
-            'name': 'Special Note for Stranger',
-            'ID': '0002',
-            'description': 'Hello There Stranger! How Are you?',
-            'keyItem': False
-            }
-        }
-
 HELP_TEXT = """\033[1;92m
 CONTROLS:
 \033[1;97m

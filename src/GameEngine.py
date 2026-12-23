@@ -2,7 +2,7 @@ import sys
 import os
 import subprocess as sp
 
-def get_char():
+def getChar():
     if sys.platform == "win32":
         import msvcrt
         return msvcrt.getch().decode("utf-8", errors="ignore").lower()
@@ -39,5 +39,5 @@ def showCursor():
 
 
 if __name__ == '__main__':
-    char = get_char()
+    char = getChar()
     print(char)
