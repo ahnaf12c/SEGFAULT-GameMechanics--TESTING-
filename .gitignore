@@ -17,4 +17,5 @@ src/*.toc
 **/**/*.pkg
 src/build/main/
 src/__pycache__/
+src/dist/
 
