@@ -45,6 +45,14 @@ The project uses a decoupled bottom-up dependency hierarchy. Data definitions ar
 
 ---
 
+## Download
+
+The **Executable** for Windows is in the **Assets** of Pre-Release Version **`v0.3.0-alpha.1`** in the Releases tab
+
+For Linux, for now you'd just have to run main.py yourself, I will get an AppImage running as soon as possible.
+
+---
+
 ## NOTE
 
 Most of the README is written by Gemini (Turns out I absolutely suck at writing README files 😅😅). The code is all written by me though—might not be the best code out there, it is my first big project after a long break from coding. Hope you like it.
