@@ -1,39 +1,39 @@
 import time
+
 import GameEngine
-import world
-import player
 import intro
+import player
+import world
 
 wmap = world.WORLD
 
 plr = player.Player()
 
-startLocation = '00'
-plr.location =  startLocation
+startLocation = "00"
+plr.location = startLocation
 inv = plr.inventory
-#plr.roomCoords = [5,5]
+# plr.roomCoords = [5,5]
 world.WORLD[plr.location].plr = plr.roomCoords
 
 while True:
-    GameEngine.showCursor() 
+    GameEngine.showCursor()
     intro.titlePageInput()
     plr.move()
 
-    GameEngine.hideCursor() 
- 
+    GameEngine.hideCursor()
+
     while True:
         cmd = GameEngine.getChar()
-    
-        if cmd == 'q':
+
+        if cmd == "q":
             break
 
-        elif cmd == 'i':
+        elif cmd == "i":
             plr.showInv()
 
-        elif cmd == 'l':
+        elif cmd == "l":
             plr.inspect()
- 
+
         elif cmd in player.MOVECMD:
             plr.move(player.MOVECMD[cmd])
-            time.sleep(0.15) 
-
+            time.sleep(0.15)

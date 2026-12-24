@@ -1,6 +1,7 @@
 import time
-import GameEngine
+
 import assets
+import GameEngine
 
 tiles = assets.TILES
 
@@ -24,8 +25,7 @@ class Room:
             if cell in row:
                 c = row.index(cell)
                 return [r, c]
-                #break  # Stop after finding the first match
-
+                # break  # Stop after finding the first match
 
     def render(self):
         GameEngine.clearScreen()
@@ -33,33 +33,34 @@ class Room:
         for r, row in enumerate(self.matrix):
             for c, cell in enumerate(row):
                 if [r, c] == self.plr:
-                    print(tiles["player"], end  = '')
+                    print(tiles["player"], end="")
                 else:
-                    print(tiles[cell], end = '')
+                    print(tiles[cell], end="")
             print()
-        
-if __name__ == '__main__':
+
+
+if __name__ == "__main__":
     test = Room("room01", "testRoom")
-    test.matrix = [[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
-                   [1,0,0,0,0,0,0,0,0,0,0,0,0,0,1],
-                   [1,0,0,0,0,0,0,0,0,0,0,0,0,4,1],
-                   [1,0,0,0,0,0,0,0,0,0,0,0,0,0,1],
-                   [2,0,0,0,0,0,0,0,0,0,0,0,0,0,1],
-                   [2,0,0,0,0,0,0,0,0,0,0,0,0,0,1],
-                   [2,0,0,0,0,0,0,0,0,0,0,0,0,0,1],
-                   [1,0,0,0,0,0,0,0,0,0,0,0,0,0,1],
-                   [1,0,0,0,0,0,0,0,0,0,0,0,0,0,1],
-                   [1,0,0,0,0,0,0,0,0,0,0,0,0,0,1],
-                   [1,1,1,1,1,3,3,3,3,3,1,1,1,1,1]]
+    test.matrix = [
+        [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+        [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1],
+        [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 1],
+        [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1],
+        [2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1],
+        [2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1],
+        [2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1],
+        [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1],
+        [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1],
+        [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1],
+        [1, 1, 1, 1, 1, 3, 3, 3, 3, 3, 1, 1, 1, 1, 1],
+    ]
     test.interactables = {"terminal": "Hello There!"}
-    test.exits = {"N": "room3",
-               "S": "room2"}
-    test.is_Locked = {
-            "N": False,
-            "S": True,
-            "terminal": False}
-    test.plr = [5,5]
-    test.commands = list(test.interactables.keys()) + list(test.exits.keys()) + ['inspect']
+    test.exits = {"N": "room3", "S": "room2"}
+    test.is_Locked = {"N": False, "S": True, "terminal": False}
+    test.plr = [5, 5]
+    test.commands = (
+        list(test.interactables.keys()) + list(test.exits.keys()) + ["inspect"]
+    )
 
     GameEngine.clearScreen()
     test.render()
@@ -67,9 +68,9 @@ if __name__ == '__main__':
     while True:
         out = input(">")
 
-        if out == 'q':
+        if out == "q":
             break
-        elif out == 'unlock':
+        elif out == "unlock":
             test.is_Locked["S"] = False
             GameEngine.clearScreen()
             print("Unlocking. . .")
@@ -84,7 +85,7 @@ if __name__ == '__main__':
         elif out not in test.commands:
             GameEngine.deleteLastLines(1)
             continue
-        elif out == 'inspect':
+        elif out == "inspect":
             back = input(list(test.interactables.keys()))
             GameEngine.deleteLastLines(2)
             continue

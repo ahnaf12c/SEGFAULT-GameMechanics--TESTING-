@@ -24,7 +24,7 @@ hub_matrix = [
     [2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3],
     [2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3],
     [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1],
-    [1, 0, 0, 0, 0, 0, 0,0, 0, 0, 0, 1],
+    [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1],
     [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
 ]
 
@@ -41,7 +41,7 @@ vault_matrix = [
     [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
 ]
 
-hallway = rooms.Room("01","HALLWAY")
+hallway = rooms.Room("01", "HALLWAY")
 hallway.matrix = hallway_matrix
 hub = rooms.Room("02", "HUB")
 hub.matrix = hub_matrix
@@ -49,7 +49,7 @@ vault = rooms.Room("03", "VAULT")
 vault.matrix = vault_matrix
 
 rooms = [hallway, hub, vault]
-IDs = ['01', '02', '03']
+IDs = ["01", "02", "03"]
 
 p = player.Player()
 
@@ -62,15 +62,15 @@ for room in rooms:
 while True:
     l = input("\n>")
 
-    if l == 'q':
+    if l == "q":
         break
-    
+
     p.location = l
 
     if p.location not in IDs:
         GameEngine.deleteLastLines(2)
         continue
-    
+
     for room in rooms:
         if room.ID == p.location:
             room.render()

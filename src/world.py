@@ -1,78 +1,56 @@
-import rooms
 import assets
-import objects
+import rooms
 
 matrices = assets.ROOM_MATRICES
 
-#EntryHub
+# EntryHub
 entryHub = rooms.Room("00", "Entry Hub")
 entryHub.matrix = matrices[entryHub.ID]
-entryHub.exits = {
-        'N': '03',
-        'W': '01',
-        'E': '02',
-        'S': '04'}
-entryHub.interactables = {
-        'MysteryNote': '0001'}
-entryHub.is_Locked = {
-        'N': True,
-        'W': False,
-        'E': False,
-        'S': False
-        }
-entryHub.keyItems = {
-        'redKeycard': 'N'}
+entryHub.exits = {"N": "03", "W": "01", "E": "02", "S": "04"}
+entryHub.interactables = {"MysteryNote": "0001"}
+entryHub.is_Locked = {"N": True, "W": False, "E": False, "S": False}
+entryHub.keyItems = {"redKeycard": "N"}
 entryHub.doorCoords = {
-        'N': [[0,5],[0,6],[0,7],[0,8]],
-        'S': [[9,5],[9,6],[9,7],[9,8]],
-        'W': [[3,0],[4,0],[5,0],[6,0]],
-        'E': [[3,13],[4,13],[5,13],[6,13]]}
+    "N": [[0, 5], [0, 6], [0, 7], [0, 8]],
+    "S": [[9, 5], [9, 6], [9, 7], [9, 8]],
+    "W": [[3, 0], [4, 0], [5, 0], [6, 0]],
+    "E": [[3, 13], [4, 13], [5, 13], [6, 13]],
+}
 
-#StorageCloset
+# StorageCloset
 storageCloset = rooms.Room("01", "Storage Closet")
 storageCloset.matrix = matrices[storageCloset.ID]
-storageCloset.exits = {
-        'E': '00'}
+storageCloset.exits = {"E": "00"}
 storageCloset.interactables = {
-        'ST0101': ['Red Keycard'],
-        'ST0102': [],
-        'ST0103': [],
-        'ST0104': []}
-storageCloset.is_Locked = {
-        'E': False}
+    "ST0101": ["Red Keycard"],
+    "ST0102": [],
+    "ST0103": [],
+    "ST0104": [],
+}
+storageCloset.is_Locked = {"E": False}
 
-storageCloset.doorCoords = {
-        'E': [[3,13],[4,13],[5,13],[6,13]]}
+storageCloset.doorCoords = {"E": [[3, 13], [4, 13], [5, 13], [6, 13]]}
 
-#ResearchLab
+# ResearchLab
 researchLab = rooms.Room("02", "Research Lab")
 researchLab.matrix = matrices[researchLab.ID]
-researchLab.exits = {
-        'W': '00'}
-researchLab.is_Locked = {
-        'W': False}
-researchLab.doorCoords = {
-        'W': [[3,0],[4,0],[5,0],[6,0]]}
+researchLab.exits = {"W": "00"}
+researchLab.is_Locked = {"W": False}
+researchLab.doorCoords = {"W": [[3, 0], [4, 0], [5, 0], [6, 0]]}
 
-#SecurityRoom
+# SecurityRoom
 securityRoom = rooms.Room("03", "Security Room")
 securityRoom.matrix = matrices[securityRoom.ID]
-securityRoom.exits = {
-        'S': '00'}
-securityRoom.is_Locked = {
-        'S': False}
-securityRoom.doorCoords = {
-        'S': [[9,5],[9,6],[9,7],[9,8]]}
+securityRoom.exits = {"S": "00"}
+securityRoom.is_Locked = {"S": False}
+securityRoom.doorCoords = {"S": [[9, 5], [9, 6], [9, 7], [9, 8]]}
 
-#CourtYard
+# CourtYard
 courtyard = rooms.Room("04", "Courtyard")
 courtyard.matrix = matrices[courtyard.ID]
-courtyard.exits = {
-        'N': '00'}
-courtyard.is_Locked = {
-        'N': False}
-courtyard.doorCoords = {
-        'N': [[0,5],[0,6],[0,7],[0,8]]}
+courtyard.exits = {"N": "00"}
+courtyard.is_Locked = {"N": False}
+courtyard.doorCoords = {"N": [[0, 5], [0, 6], [0, 7], [0, 8]]}
 
 WORLD = {
     entryHub.ID: entryHub,

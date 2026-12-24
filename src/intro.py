@@ -1,11 +1,10 @@
-import os
 import sys
 import time
-import random
-import GameEngine
-import assets
 
-TITLE = f"""\033[1;32m
+import assets
+import GameEngine
+
+TITLE = """\033[1;32m
 
  █████████═╗ █████████═╗   ████████═╗ █████████═╗ ███████═╗   ██═╗   ██═╗ ██═╗    ██████████═╗ 
  ██ ╔══════╝ ██ ╔══════╝ ██ ╔═══════╝ ██ ╔══════╝ ██ ╔═══██═╗ ██ ║   ██ ║ ██ ║     ╚══██ ╔═══╝
@@ -19,7 +18,7 @@ TITLE = f"""\033[1;32m
                                         [ALPHA TESTING]
 \033[0m"""
 
-TITLECORRUPTED = f"""\033[1;32m
+TITLECORRUPTED = """\033[1;32m
 
   █████████═╗ █████████═╗   ████████═╗ █████████═╗ ███████═╗   ██═╗   ██═╗██═╗     ██████████═╗ 
  ██ ╔══════╝ ██ ╔══════╝ ██ ╔═══════╝ ██ ╔══════╝ ██ ╔═══██═╗ ██ ║   ██ ║ ██ ║     ╚══██ ╔═══╝
@@ -43,43 +42,44 @@ MENU = """\033[1;97m
 
                                 \033[97mPress a key...\033[0m
 """
- 
+
+
 def titlePage():
     GameEngine.clearScreen()
     print(TITLE)
     print(MENU)
 
-def titlePageInput(): 
+
+def titlePageInput():
     while True:
-        titlePage() 
+        titlePage()
         i = GameEngine.getChar()
         match i:
-            case '1':
+            case "1":
                 GameEngine.clearScreen()
                 break
-            case '2':
+            case "2":
                 GameEngine.clearScreen()
                 print(assets.HELP_TEXT)
                 print("Press any key...")
                 q = GameEngine.getChar()
                 continue
-            case '3':
+            case "3":
                 pass
-            case '4':
+            case "4":
                 GameEngine.clearScreen()
                 print("\033[1mDo you want to exit the game? [y/n]\033[0m")
                 q = GameEngine.getChar()
                 match q:
-                    case 'y':
+                    case "y":
                         print("Exiting Game...")
                         time.sleep(3)
                         GameEngine.clearScreen()
                         sys.exit()
-                    case 'n':
+                    case "n":
                         continue
 
 
-if __name__  ==  '__main__':
-    #titlePage()
+if __name__ == "__main__":
+    # titlePage()
     titlePageInput()
-
